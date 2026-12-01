@@ -28,6 +28,16 @@ class FotoDAO(DAO):
         return row[0] if row else None
 
     @classmethod
+    def listar_todas(cls):
+        cls.abrir()
+        cursor = cls.execute(
+            "SELECT id, tipo, id_usuario FROM foto"
+        )
+        rows = cursor.fetchall()
+        cls.fechar()
+        return rows
+    
+    @classmethod
     def salvar(cls, tipo, id_usuario, imagem):
         cls.abrir()
         sql = """

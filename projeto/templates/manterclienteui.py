@@ -26,7 +26,9 @@ class ManterClienteUI:
         senha = st.text_input("Informe a senha", type="password")
         imagem = st.file_uploader("Foto de perfil",type=["png", "jpg", "jpeg"])
         if st.button("Inserir"):
-            Service.cliente_inserir(nome, email, fone, senha, imagem)
+            id_cliente = Service.cliente_inserir(nome, email, fone, senha)
+            if imagem is not None:
+                Service.foto_salvar("cliente", id_cliente, imagem.getvalue())
             st.success("Cliente inserido com sucesso")
             time.sleep(2)
             st.rerun()
